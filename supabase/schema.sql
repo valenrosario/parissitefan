@@ -79,6 +79,15 @@ begin
   end loop;
 end $$;
 
+-- ---------- PERMISOS DE TABLA ----------
+-- RLS decide qué filas se ven; estos GRANT dan permiso sobre la tabla.
+
+grant usage on schema public to anon, authenticated;
+grant select on all tables in schema public to anon;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+alter default privileges in schema public grant select on tables to anon;
+alter default privileges in schema public grant select, insert, update, delete on tables to authenticated;
+
 -- ---------- BUCKET DE IMÁGENES ----------
 
 insert into storage.buckets (id, name, public)
