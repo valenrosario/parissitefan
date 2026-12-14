@@ -1,4 +1,10 @@
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+/* La librería se carga de un CDN; si el primero falla, se prueba el segundo. */
+let createClient;
+for (const src of ['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm',
+                   'https://esm.sh/@supabase/supabase-js@2']){
+  try { ({ createClient } = await import(src)); break; } catch (e) { console.warn('CDN falló:', src, e); }
+}
+if (!createClient) throw new Error('No se pudo cargar la librería de Supabase desde ningún CDN. ¿Hay un bloqueador de anuncios o una extensión bloqueando cdn.jsdelivr.net?');
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
 
 export const configured = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);

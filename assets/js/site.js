@@ -14,6 +14,14 @@ const grad = s => GRADS[[...String(s)].reduce((a,c)=>a+c.charCodeAt(0),0)%GRADS.
 let D = null, cat = null, year = null, kind = 'Todo', album = null, lbN = 0;
 
 /* ======================= ARRANQUE ======================= */
+addEventListener('unhandledrejection', e => {
+  const b = $('#boot'); if (b) b.classList.add('gone');
+  const s = $('#setup'); if (!s || !s.hidden) return;
+  s.hidden = false;
+  s.querySelector('h3').textContent = 'No se pudo iniciar el sitio';
+  s.querySelector('p').innerHTML = esc(e.reason?.message || e.reason);
+});
+
 init();
 
 async function init(){

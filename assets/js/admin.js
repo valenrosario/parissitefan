@@ -101,10 +101,28 @@ if (!configured){
 }
 
 async function boot(){
-  const { data:{ session } } = await sb.auth.getSession();
-  session ? showApp() : showLogin();
-  sb.auth.onAuthStateChange((_e, s) => s ? showApp() : showLogin());
+  try {
+    const { data:{ session } } = await sb.auth.getSession();
+    session ? showApp() : showLogin();
+    sb.auth.onAuthStateChange((_e, s) => s ? showApp() : showLogin());
+  } catch (e){ fatal(e); }
 }
+
+/* Cualquier error que no se haya atrapado se muestra en pantalla,
+   en vez de dejar la página muda. */
+function fatal(e){
+  const msg = e?.message || String(e);
+  console.error(e);
+  const login = $('#login'), err = $('#loginErr');
+  if (login) login.hidden = false;
+  if (err){ err.innerHTML = `<b>Error:</b> ${esc(msg)}`; err.classList.add('on'); }
+  else document.body.innerHTML =
+    `<div class="login"><form onsubmit="return false"><h1>PARIS</h1>
+     <div class="cap">Administración</div>
+     <div class="err on"><b>Error:</b> ${esc(msg)}</div></form></div>`;
+}
+addEventListener('error', e => fatal(e.error || e.message));
+addEventListener('unhandledrejection', e => fatal(e.reason));
 
 function showLogin(){ $('#login').hidden = false; $('#app').hidden = true; }
 
