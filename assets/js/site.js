@@ -42,7 +42,11 @@ async function init(){
 }
 
 /* ======================= NAV ======================= */
-function galleryCats(){ return [...new Set(D.albums.map(a=>a.category))]; }
+const CAT_ORDER = ['Apariciones','Photoshoots','Candids','Revistas','Capturas'];
+function galleryCats(){
+  const hay = [...new Set(D.albums.map(a=>a.category))];
+  return [...CAT_ORDER.filter(c=>hay.includes(c)), ...hay.filter(c=>!CAT_ORDER.includes(c))];
+}
 
 function renderNav(){
   const items = D.settings.nav || [];
