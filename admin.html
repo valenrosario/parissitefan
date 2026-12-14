@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Administración — Paris Hilton Archivo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login" id="login" hidden>
+  <form id="loginForm">
+    <h1>PARIS</h1>
+    <div class="cap">Administración</div>
+    <div class="err" id="loginErr"></div>
+    <div class="f"><label>Correo</label><input type="email" id="email" required autocomplete="username"></div>
+    <div class="f"><label>Contraseña</label><input type="password" id="pass" required autocomplete="current-password"></div>
+    <button class="btn" type="submit" id="loginBtn">Entrar</button>
+  </form>
+</div>
+
+<!-- PANEL -->
+<div class="app" id="app" hidden>
+  <aside>
+    <div class="wm">PARIS</div>
+    <nav id="menu"></nav>
+    <div class="foot">
+      <a href="/" target="_blank">Ver el sitio ↗</a>
+      <button id="logout">Cerrar sesión</button>
+    </div>
+  </aside>
+  <main id="view"></main>
+</div>
+
+<div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script type="module" src="/assets/js/admin.js"></script>
+</body>
+</html>
