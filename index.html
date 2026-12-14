@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paris Hilton — Archivo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1b1317;
+  --ink-soft:#6b5a63;
+  --cream:#fbf7f8;
+  --blush:#f6e4ec;
+  --rose:#edb7cf;
+  --rose-deep:#d9789f;
+  --line:rgba(27,19,23,.12);
+  --nav-h:72px;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Jost',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+
+/* ---------- HEADER ---------- */
+.nav{position:fixed;inset:0 0 auto;height:var(--nav-h);z-index:200;display:grid;
+  grid-template-columns:1fr auto 1fr;align-items:center;padding:0 32px;
+  transition:background .45s,backdrop-filter .45s,box-shadow .45s,color .45s;color:#fff}
+.nav.solid{background:rgba(251,247,248,.82);backdrop-filter:blur(18px) saturate(1.4);
+  box-shadow:0 1px 0 var(--line);color:var(--ink)}
+.nav-group{display:flex;align-items:center;gap:46px}
+.nav-group.right{justify-content:flex-end}
+.nav-item{position:relative;padding:26px 0}
+.nav-link{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:400;
+  position:relative;display:inline-block;padding-bottom:3px;white-space:nowrap}
+.nav-link::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.nav-item:hover .nav-link::after,.nav-link.on::after{transform:scaleX(1)}
+.wordmark{font-family:var(--serif);font-size:30px;letter-spacing:.3em;font-weight:300;
+  text-indent:.3em;line-height:1;white-space:nowrap}
+.nav-icons{display:flex;gap:20px;margin-left:40px;align-items:center}
+.nav-icons svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.4}
+
+/* dropdown */
+.drop{position:absolute;top:100%;left:50%;transform:translate(-50%,8px);min-width:208px;
+  background:rgba(240,190,214,.58);backdrop-filter:blur(22px) saturate(1.5);
+  border-radius:14px;padding:16px 10px 18px;display:flex;flex-direction:column;gap:13px;
+  opacity:0;visibility:hidden;transition:opacity .3s,transform .3s,visibility .3s;
+  box-shadow:0 18px 50px rgba(120,60,85,.18)}
+.nav-item:hover .drop{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.drop a{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;text-align:center;
+  color:#fff;padding:2px 10px;transition:opacity .25s}
+.drop a:hover{opacity:.62}
+.nav.solid .drop a{color:#fff}
+.burger{display:none}
+
+/* ---------- HERO ---------- */
+.hero{height:100vh;min-height:560px;position:relative;display:grid;place-items:center;
+  text-align:center;color:#fff;overflow:hidden;
+  background:linear-gradient(145deg,#e3b9cd 0%,#d98fb3 32%,#c7799f 58%,#8d5d75 100%)}
+.hero::before{content:'';position:absolute;inset:-20%;
+  background:radial-gradient(60% 50% at 25% 25%,rgba(255,255,255,.55),transparent 65%),
+             radial-gradient(45% 40% at 78% 70%,rgba(255,214,232,.6),transparent 60%);
+  animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(-3%,2%,0) scale(1.08)}}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(40,20,32,.3),transparent 35%,rgba(40,20,32,.28))}
+.hero-in{position:relative;z-index:2;padding:0 24px}
+.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(58px,13vw,172px);
+  letter-spacing:.14em;line-height:.95;text-indent:.14em}
+.hero .sub{margin-top:22px;font-size:11.5px;letter-spacing:.42em;text-transform:uppercase;opacity:.92}
+.hero .tag{margin-top:30px;font-family:var(--serif);font-style:italic;font-size:clamp(17px,2.2vw,24px);opacity:.95}
+.scroll-cue{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:2;
+  font-size:9.5px;letter-spacing:.34em;text-transform:uppercase;color:#fff;opacity:.8;
+  display:flex;flex-direction:column;align-items:center;gap:10px}
+.scroll-cue i{width:1px;height:42px;background:#fff;opacity:.6;animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:scaleY(.35);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
+
+/* ---------- SECTIONS ---------- */
+section{padding:clamp(72px,9vw,128px) clamp(20px,5vw,72px);position:relative}
+.sec-head{text-align:center;margin-bottom:clamp(40px,5vw,64px)}
+.eyebrow{font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:var(--rose-deep);margin-bottom:14px}
+.sec-head h2{font-family:var(--serif);font-weight:300;font-size:clamp(34px,5.5vw,62px);letter-spacing:.06em}
+.sec-head p{margin:16px auto 0;max-width:560px;color:var(--ink-soft);font-size:14.5px;line-height:1.75}
+.alt{background:var(--blush)}
+
+/* música */
+.albums{display:grid;grid-template-columns:repeat(auto-fit,minmax(218px,1fr));gap:clamp(20px,3vw,38px);max-width:1180px;margin:0 auto}
+.album{text-align:center}
+.album .art{aspect-ratio:1;border-radius:6px;overflow:hidden;position:relative;
+  box-shadow:0 16px 42px rgba(120,60,85,.16);transition:transform .5s,box-shadow .5s}
+.album:hover .art{transform:translateY(-7px);box-shadow:0 26px 60px rgba(120,60,85,.26)}
+.album .art span{position:absolute;inset:0;display:grid;place-items:center;text-align:center;
+  font-family:var(--serif);font-size:23px;letter-spacing:.12em;color:#fff;padding:18px;line-height:1.3}
+.album h3{font-family:var(--serif);font-size:22px;margin-top:18px;letter-spacing:.04em}
+.album .meta{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);margin-top:7px}
+.album .note{font-size:13px;color:var(--ink-soft);margin-top:9px;line-height:1.6}
+.singles{max-width:860px;margin:clamp(52px,6vw,84px) auto 0}
+.singles h3{font-family:var(--serif);font-size:27px;text-align:center;margin-bottom:28px;letter-spacing:.05em}
+.single{display:grid;grid-template-columns:62px 1fr auto;gap:18px;align-items:baseline;
+  padding:15px 10px;border-bottom:1px solid var(--line);transition:background .3s,padding-left .3s}
+.single:hover{background:rgba(237,183,207,.16);padding-left:18px}
+.single .yr{font-family:var(--serif);font-size:19px;color:var(--rose-deep)}
+.single .ttl{font-size:15px}
+.single .ttl em{font-style:normal;color:var(--ink-soft);font-size:13px}
+.single .src{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);text-align:right}
+
+/* filmografía */
+.filters{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:44px}
+.pill{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;padding:10px 21px;
+  border:1px solid var(--line);border-radius:999px;transition:.3s;white-space:nowrap}
+.pill:hover{border-color:var(--rose-deep);color:var(--rose-deep)}
+.pill.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.films{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px;max-width:1280px;margin:0 auto;
+  background:var(--line);border:1px solid var(--line)}
+.film{background:var(--cream);padding:26px 24px 28px;transition:background .35s;min-height:168px;display:flex;flex-direction:column}
+.alt .film{background:var(--blush)}
+.film:hover{background:#fff}
+.film .yr{font-family:var(--serif);font-size:30px;color:var(--rose-deep);line-height:1}
+.film h4{font-family:var(--serif);font-size:21px;font-weight:400;margin-top:12px;line-height:1.25}
+.film .role{font-size:12.5px;color:var(--ink-soft);margin-top:9px;line-height:1.6;flex:1}
+.film .kind{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--rose-deep);margin-top:14px}
+
+/* galería */
+.gal-wrap{max-width:1320px;margin:0 auto}
+.years{display:flex;gap:8px;overflow-x:auto;padding:0 2px 16px;margin-bottom:34px;
+  scrollbar-width:thin;justify-content:center;flex-wrap:wrap}
+.yrbtn{font-family:var(--serif);font-size:19px;letter-spacing:.06em;padding:7px 15px;border-radius:999px;
+  color:var(--ink-soft);transition:.3s;white-space:nowrap}
+.yrbtn:hover{color:var(--rose-deep)}
+.yrbtn.on{background:var(--rose-deep);color:#fff}
+.albums-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:clamp(14px,2vw,26px)}
+.ev{text-align:left}
+.ev-cover{aspect-ratio:4/5;border-radius:4px;overflow:hidden;position:relative;background:var(--rose);
+  transition:transform .5s cubic-bezier(.2,.7,.3,1)}
+.ev:hover .ev-cover{transform:translateY(-6px)}
+.ev-cover img{width:100%;height:100%;object-fit:cover}
+.ev-cover .ph{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;
+  font-family:var(--serif);font-size:17px;color:#fff;line-height:1.35;letter-spacing:.04em}
+.ev-cover::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(30,14,22,.5),transparent 55%);
+  opacity:0;transition:opacity .4s}
+.ev:hover .ev-cover::after{opacity:1}
+.ev-cover .count{position:absolute;right:11px;bottom:10px;z-index:2;font-size:10px;letter-spacing:.16em;
+  color:#fff;opacity:0;transition:opacity .4s;text-transform:uppercase}
+.ev:hover .count{opacity:1}
+.ev h4{font-family:var(--serif);font-size:18px;font-weight:400;margin-top:14px;line-height:1.3}
+.ev .date{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin-top:6px}
+.empty{text-align:center;color:var(--ink-soft);font-style:italic;font-family:var(--serif);font-size:19px;padding:60px 0}
+
+/* vista de álbum */
+.album-view{display:none}
+.album-view.on{display:block;animation:fade .5s}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}}
+.back{display:inline-flex;align-items:center;gap:9px;font-size:10.5px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--ink-soft);margin-bottom:26px;transition:color .3s}
+.back:hover{color:var(--rose-deep)}
+.album-view h3{font-family:var(--serif);font-size:clamp(28px,4vw,44px);font-weight:300;letter-spacing:.04em}
+.album-view .vmeta{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);margin:10px 0 34px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:9px}
+.thumb{aspect-ratio:3/4;border-radius:3px;overflow:hidden;position:relative;background:var(--rose);cursor:zoom-in}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .6s,filter .4s}
+.thumb:hover img{transform:scale(1.06)}
+.thumb .ph{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.75);
+  font-family:var(--serif);font-size:15px}
+
+/* noticias */
+.news{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(18px,2.5vw,34px);max-width:1200px;margin:0 auto}
+.art{border-top:1px solid var(--ink);padding-top:22px;transition:border-color .4s}
+.art:hover{border-color:var(--rose-deep)}
+.art .date{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--rose-deep)}
+.art h4{font-family:var(--serif);font-size:25px;font-weight:300;line-height:1.3;margin:14px 0 12px}
+.art p{font-size:14px;line-height:1.8;color:var(--ink-soft)}
+.art .src{display:inline-block;margin-top:16px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  border-bottom:1px solid currentColor;padding-bottom:2px}
+
+/* footer */
+footer{background:var(--ink);color:#f3e7ed;padding:72px 32px 40px;text-align:center}
+footer .wm{font-family:var(--serif);font-size:38px;letter-spacing:.3em;text-indent:.3em;font-weight:300}
+footer .links{display:flex;gap:30px;justify-content:center;flex-wrap:wrap;margin:32px 0 36px}
+footer .links a{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;opacity:.72;transition:opacity .3s}
+footer .links a:hover{opacity:1}
+footer small{display:block;font-size:11px;opacity:.45;line-height:2;letter-spacing:.05em}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:400;background:rgba(18,9,14,.96);display:none;
+  place-items:center;backdrop-filter:blur(6px)}
+.lb.on{display:grid;animation:fade .3s}
+.lb img{max-width:92vw;max-height:84vh;object-fit:contain;border-radius:3px;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.lb .phbig{width:min(62vw,520px);aspect-ratio:3/4;background:linear-gradient(145deg,#d98fb3,#8d5d75);
+  border-radius:3px;display:grid;place-items:center;color:rgba(255,255,255,.8);font-family:var(--serif);font-size:20px;text-align:center;padding:30px}
+.lb .cap{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);color:#f3e7ed;text-align:center;width:90%}
+.lb .cap b{display:block;font-family:var(--serif);font-weight:400;font-size:19px;letter-spacing:.04em}
+.lb .cap span{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;opacity:.6;display:block;margin-top:7px}
+.lb-btn{position:absolute;top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;
+  display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.08);transition:background .3s}
+.lb-btn:hover{background:rgba(255,255,255,.2)}
+.lb-prev{left:22px}.lb-next{right:22px}
+.lb-close{position:absolute;top:22px;right:24px;width:46px;height:46px;border-radius:50%;color:#fff;
+  display:grid;place-items:center;background:rgba(255,255,255,.08);transition:background .3s}
+.lb-close:hover{background:rgba(255,255,255,.2)}
+.lb svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5}
+
+/* buscador */
+.search{position:fixed;inset:0;z-index:350;background:rgba(251,247,248,.97);backdrop-filter:blur(20px);
+  display:none;padding:clamp(80px,14vh,160px) 24px 40px;overflow-y:auto}
+.search.on{display:block;animation:fade .3s}
+.search-in{max-width:720px;margin:0 auto}
+.search input{width:100%;border:0;border-bottom:1px solid var(--line);background:none;
+  font-family:var(--serif);font-size:clamp(28px,5vw,46px);font-weight:300;padding:0 0 18px;outline:none;color:var(--ink)}
+.search input::placeholder{color:rgba(27,19,23,.26)}
+.search .hint{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin-top:16px}
+.results{margin-top:38px;display:flex;flex-direction:column}
+.res{padding:16px 0;border-bottom:1px solid var(--line);text-align:left;transition:padding-left .3s}
+.res:hover{padding-left:12px}
+.res b{font-family:var(--serif);font-size:20px;font-weight:400;display:block}
+.res span{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--rose-deep)}
+
+@media(max-width:940px){
+  :root{--nav-h:62px}
+  .nav{grid-template-columns:auto 1fr auto;padding:0 18px}
+  .nav-group{display:none}
+  .nav-group.right{display:flex;gap:14px}
+  .nav-group.right .nav-item{display:none}
+  .wordmark{font-size:23px;justify-self:center}
+  .burger{display:grid;place-items:center;width:40px;height:40px}
+  .burger i{display:block;width:19px;height:1px;background:currentColor;position:relative}
+  .burger i::before,.burger i::after{content:'';position:absolute;left:0;width:19px;height:1px;background:currentColor}
+  .burger i::before{top:-6px}.burger i::after{top:6px}
+  .nav-icons{margin-left:0;gap:14px}
+  .mobile{position:fixed;inset:var(--nav-h) 0 0;background:rgba(246,228,236,.98);backdrop-filter:blur(20px);
+    z-index:190;padding:36px 28px;overflow-y:auto;display:none;flex-direction:column;gap:4px}
+  .mobile.on{display:flex;animation:fade .3s}
+  .mobile a{padding:15px 0;border-bottom:1px solid rgba(27,19,23,.08);font-size:12px;
+    letter-spacing:.24em;text-transform:uppercase;color:var(--ink)}
+  .mobile a.sub{padding-left:20px;font-size:11px;opacity:.65;border-bottom:0;padding-top:9px;padding-bottom:9px}
+  .lb-prev{left:8px}.lb-next{right:8px}
+  .lb-btn{width:44px;height:44px}
+}
+</style>
+</head>
+<body>
+
+<!-- ======================= HEADER ======================= -->
+<header class="nav" id="nav">
+  <div class="nav-group">
+    <div class="nav-item">
+      <a class="nav-link" href="#musica">Música</a>
+      <div class="drop">
+        <a href="#musica">Álbumes</a>
+        <a href="#singles">Singles</a>
+        <a href="#musica">Colaboraciones</a>
+      </div>
+    </div>
+    <div class="nav-item">
+      <a class="nav-link" href="#filmografia">Filmografía</a>
+      <div class="drop">
+        <a href="#filmografia" data-film="Cine">Cine</a>
+        <a href="#filmografia" data-film="Televisión">Televisión</a>
+        <a href="#filmografia" data-film="Documental">Documentales</a>
+      </div>
+    </div>
+  </div>
+
+  <a class="wordmark" href="#top">PARIS</a>
+
+  <div class="nav-group right">
+    <div class="nav-item">
+      <a class="nav-link" href="#galeria">Galería</a>
+      <div class="drop" id="dropGal"></div>
+    </div>
+    <div class="nav-item">
+      <a class="nav-link" href="#noticias">Noticias</a>
+      <div class="drop">
+        <a href="#noticias">Últimas</a>
+        <a href="#noticias">Negocios</a>
+        <a href="#noticias">Activismo</a>
+      </div>
+    </div>
+    <div class="nav-icons">
+      <button id="openSearch" aria-label="Buscar">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      </button>
+      <button class="burger" id="burger" aria-label="Menú"><i></i></button>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile" id="mobile"></nav>
+
+<!-- ======================= HERO ======================= -->
+<div class="hero" id="top">
+  <div class="hero-in">
+    <h1>PARIS</h1>
+    <div class="sub">El archivo · 1981 — hoy</div>
+    <div class="tag">That's hot.</div>
+  </div>
+  <div class="scroll-cue"><span>Deslizá</span><i></i></div>
+</div>
+
+<!-- ======================= MÚSICA ======================= -->
+<section id="musica">
+  <div class="sec-head">
+    <div class="eyebrow">Discografía</div>
+    <h2>Música</h2>
+    <p>Dos álbumes de estudio separados por dieciocho años, un disco de remixes y una lista larga de singles y colaboraciones en la pista de baile.</p>
+  </div>
+  <div class="albums" id="albums"></div>
+  <div class="singles" id="singles">
+    <h3>Singles y colaboraciones</h3>
+    <div id="singlesList"></div>
+  </div>
+</section>
+
+<!-- ======================= FILMOGRAFÍA ======================= -->
+<section class="alt" id="filmografia">
+  <div class="sec-head">
+    <div class="eyebrow">En pantalla</div>
+    <h2>Filmografía</h2>
+    <p>De <em>The Simple Life</em> al terror, el reality y el documental: dos décadas de apariciones en cine y televisión.</p>
+  </div>
+  <div class="filters" id="filmFilters"></div>
+  <div class="films" id="films"></div>
+</section>
+
+<!-- ======================= GALERÍA ======================= -->
+<section id="galeria">
+  <div class="sec-head">
+    <div class="eyebrow">Archivo fotográfico</div>
+    <h2>Galería</h2>
+    <p>Organizada por categoría, año y evento. Entrá a cualquier álbum para ver las fotos en grande.</p>
+  </div>
+  <div class="gal-wrap">
+    <div id="galBrowse">
+      <div class="filters" id="catFilters"></div>
+      <div class="years" id="yearRail"></div>
+      <div class="albums-grid" id="eventGrid"></div>
+    </div>
+    <div class="album-view" id="albumView">
+      <button class="back" id="backBtn">&larr; Volver a la galería</button>
+      <h3 id="avTitle"></h3>
+      <div class="vmeta" id="avMeta"></div>
+      <div class="thumbs" id="avThumbs"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= NOTICIAS ======================= -->
+<section class="alt" id="noticias">
+  <div class="sec-head">
+    <div class="eyebrow">Al día</div>
+    <h2>Últimas noticias</h2>
+  </div>
+  <div class="news" id="news"></div>
+</section>
+
+<footer>
+  <div class="wm">PARIS</div>
+  <div class="links">
+    <a href="#musica">Música</a><a href="#filmografia">Filmografía</a>
+    <a href="#galeria">Galería</a><a href="#noticias">Noticias</a>
+  </div>
+  <small>Sitio de fans sin fines de lucro. Sin afiliación oficial con Paris Hilton ni 11:11 Media.<br>
+  Los derechos de las fotografías pertenecen a sus respectivos autores.</small>
+</footer>
+
+<!-- lightbox -->
+<div class="lb" id="lb">
+  <button class="lb-close" id="lbClose"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="lb-btn lb-prev" id="lbPrev"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="lb-btn lb-next" id="lbNext"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div id="lbStage"></div>
+  <div class="cap"><b id="lbTitle"></b><span id="lbCount"></span></div>
+</div>
+
+<!-- buscador -->
+<div class="search" id="searchOv">
+  <div class="search-in">
+    <input id="searchInput" placeholder="Buscar…" autocomplete="off">
+    <div class="hint">Buscá en álbumes, películas, programas y noticias · ESC para cerrar</div>
+    <div class="results" id="results"></div>
+  </div>
+</div>
+
+<script>
+/* =======================================================================
+   ===  ACÁ SE CARGAN LAS FOTOS  =========================================
+   Cada entrada es un evento. Para sumar fotos, poné las URLs (o rutas
+   locales tipo "fotos/2025/tiktok/01.jpg") dentro de `fotos`.
+   Si `fotos` queda vacío, el álbum igual se muestra con placeholder.
+   ======================================================================= */
+const GALERIA = [
+  // --- APARICIONES PÚBLICAS ---
+  {cat:"Apariciones", year:2026, date:"3 de diciembre", title:"Presentación de Human In Kind", fotos:[]},
+  {cat:"Apariciones", year:2026, date:"17 de febrero", title:"Cumpleaños 45", fotos:[]},
+  {cat:"Apariciones", year:2025, date:"18 de diciembre", title:"TikTok Awards US 2025", fotos:[]},
+  {cat:"Apariciones", year:2025, date:"5 de mayo", title:"Met Gala 2025", fotos:[]},
+  {cat:"Apariciones", year:2024, date:"6 de septiembre", title:"Lanzamiento de Infinite Icon", fotos:[]},
+  {cat:"Apariciones", year:2024, date:"Octubre", title:"Suites Infinite Icon · Beverly Hilton", fotos:[]},
+  {cat:"Apariciones", year:2023, date:"Septiembre", title:"Semana de la Moda de Nueva York", fotos:[]},
+  {cat:"Apariciones", year:2021, date:"11 de noviembre", title:"Boda con Carter Reum", fotos:[]},
+  {cat:"Apariciones", year:2006, date:"Agosto", title:"Gira de prensa del álbum Paris", fotos:[]},
+  {cat:"Apariciones", year:2005, date:"24 de abril", title:"Estreno de House of Wax", fotos:[]},
+  {cat:"Apariciones", year:2003, date:"2 de diciembre", title:"Estreno de The Simple Life", fotos:[]},
+
+  // --- PHOTOSHOOTS ---
+  {cat:"Photoshoots", year:2024, date:"2024", title:"Sesión Infinite Icon · Brian Ziff", fotos:[]},
+  {cat:"Photoshoots", year:2020, date:"2020", title:"Sesión This Is Paris", fotos:[]},
+  {cat:"Photoshoots", year:2006, date:"2006", title:"Sesión del álbum Paris", fotos:[]},
+  {cat:"Photoshoots", year:2004, date:"2004", title:"Campaña del perfume Paris Hilton", fotos:[]},
+
+  // --- CANDIDS ---
+  {cat:"Candids", year:2026, date:"Noviembre", title:"En Los Ángeles", fotos:[]},
+  {cat:"Candids", year:2025, date:"Julio", title:"Vacaciones de verano", fotos:[]},
+  {cat:"Candids", year:2004, date:"2004", title:"Era Y2K · De compras en LA", fotos:[]},
+
+  // --- REVISTAS ---
+  {cat:"Revistas", year:2026, date:"3 de diciembre", title:"WSJ. Magazine", fotos:[]},
+  {cat:"Revistas", year:2024, date:"Septiembre", title:"Portadas de Infinite Icon", fotos:[]},
+  {cat:"Revistas", year:2004, date:"2004", title:"Portadas de la era Simple Life", fotos:[]},
+
+  // --- TV Y CAPTURAS ---
+  {cat:"Capturas", year:2026, date:"2026", title:"Infinite Icon: A Visual Memoir", fotos:[]},
+  {cat:"Capturas", year:2021, date:"2021", title:"Cooking with Paris", fotos:[]},
+  {cat:"Capturas", year:2020, date:"2020", title:"This Is Paris", fotos:[]},
+  {cat:"Capturas", year:2003, date:"2003", title:"The Simple Life · Temporada 1", fotos:[]},
+];
+
+const ALBUMES = [
+  {t:"Paris", y:"2006", label:"Warner Bros. / Heiress", note:"Su debut. Incluye «Stars Are Blind», «Turn It Up» y «Nothing in This World».", g:"linear-gradient(140deg,#f0c8d9,#d9789f)"},
+  {t:"Infinite Icon", y:"2024", label:"11:11 Media", note:"Dieciocho años después. Debutó en el puesto 38 del Billboard 200.", g:"linear-gradient(140deg,#c9a7e8,#7d5fb0)"},
+  {t:"Infinite Icon: The Remixes", y:"2025", label:"11:11 Media", note:"Dieciocho pistas remixadas, publicadas el 30 de mayo de 2025.", g:"linear-gradient(140deg,#a7d8e8,#4f7f9e)"},
+  {t:"Live from the Hollywood Palladium", y:"2026", label:"En vivo", note:"Registro del show de Infinite Icon en el Hollywood Palladium.", g:"linear-gradient(140deg,#f3b9a7,#c4705a)"},
+];
+
+const SINGLES = [
+  {y:"2006", t:"Stars Are Blind", s:"Paris"},
+  {y:"2006", t:"Turn It Up", s:"Paris"},
+  {y:"2006", t:"Nothing in This World", s:"Paris"},
+  {y:"2019", t:"B.F.A. (Best Friend's Ass)", f:"Dimitri Vegas & Like Mike con Paris Hilton", s:"Single"},
+  {y:"2019", t:"Lone Wolves", f:"Mattn con Paris Hilton", s:"Single"},
+  {y:"2021", t:"Melting", f:"Electric Polar Bears con Paris Hilton", s:"Single"},
+  {y:"2023", t:"Hot One", s:"Infinite Icon"},
+  {y:"2024", t:"Fame Won't Love You", f:"Sia con Paris Hilton", s:"Reasonable Woman"},
+  {y:"2024", t:"I'm Free", f:"con Rina Sawayama", s:"Infinite Icon"},
+  {y:"2024", t:"Chasin'", f:"con Meghan Trainor", s:"Infinite Icon"},
+  {y:"2024", t:"BBA", f:"con Megan Thee Stallion", s:"Infinite Icon"},
+];
+
+const FILMS = [
+  {y:2026, t:"PAW Patrol: The Dino Movie", r:"Voz", k:"Cine"},
+  {y:2026, t:"Infinite Icon: A Visual Memoir", r:"Ella misma · productora ejecutiva", k:"Documental"},
+  {y:2025, t:"Paris & Pups", r:"Ella misma · productora", k:"Televisión"},
+  {y:2025, t:"Rainbow High: Shine Brighter Together", r:"Voz", k:"Televisión"},
+  {y:2022, t:"Rainbow High", r:"Voz", k:"Televisión"},
+  {y:2021, t:"Cooking with Paris", r:"Conductora", k:"Televisión"},
+  {y:2021, t:"Paris in Love", r:"Ella misma · productora ejecutiva", k:"Televisión"},
+  {y:2020, t:"This Is Paris", r:"Documental sobre su propia vida", k:"Documental"},
+  {y:2018, t:"The American Meme", r:"Ella misma", k:"Documental"},
+  {y:2011, t:"The World According to Paris", r:"Ella misma · productora ejecutiva", k:"Televisión"},
+  {y:2008, t:"Paris Hilton's My New BFF", r:"Conductora", k:"Televisión"},
+  {y:2008, t:"Paris, Not France", r:"Documental", k:"Documental"},
+  {y:2008, t:"Repo! The Genetic Opera", r:"Amber Sweet", k:"Cine"},
+  {y:2008, t:"The Hottie and the Nottie", r:"Cristabel Abbott", k:"Cine"},
+  {y:2006, t:"Bottoms Up", r:"Lisa Mancini", k:"Cine"},
+  {y:2006, t:"National Lampoon's Pledge This!", r:"Victoria English", k:"Cine"},
+  {y:2005, t:"House of Wax", r:"Paige Edwards", k:"Cine"},
+  {y:2005, t:"Nine Lives", r:"Holly", k:"Cine"},
+  {y:2003, t:"The Simple Life", r:"Ella misma · junto a Nicole Richie", k:"Televisión"},
+];
+
+const NEWS = [
+  {d:"14 de diciembre de 2026", t:"Pide al Congreso proteger a las víctimas de deepfakes", x:"Hilton volvió a reclamar en Washington que se apruebe la ley bipartidista DEFIANCE Act, que daría recurso legal a las víctimas de imágenes sexuales generadas con inteligencia artificial.", s:"Reality Tea"},
+  {d:"8 de diciembre de 2026", t:"Construye su propio imperio hotelero", x:"Más de un siglo después de que su bisabuelo Conrad abriera su primer hotel, Paris anunció a sus más de 26 millones de seguidores que está levantando el suyo, sin haber heredado participación en la cadena que lleva su apellido.", s:"Inc."},
+  {d:"3 de diciembre de 2026", t:"Human In Kind: 12 hoteles para 2030", x:"La nueva compañía de hospitalidad que cofundó junto a Oliver Ripley y Chris Newman planea doce propiedades para 2030, con una estructura central de menos de diez personas apoyada en inteligencia artificial. La marca insignia, The Paris, abriría en 2028.", s:"Skift"},
+  {d:"9 de diciembre de 2026", t:"Una fortuna de mil millones construida sola", x:"Su imperio —fragancias, licencias y 11:11 Media— alcanzó una valuación estimada de mil millones de dólares, levantada sin herencia familiar de por medio.", s:"American Bazaar"},
+  {d:"30 de mayo de 2025", t:"Infinite Icon: The Remixes", x:"Dieciocho pistas remixadas de su segundo álbum, con el costado más de pista de baile de un disco que ya venía inspirado en su carrera como DJ.", s:"11:11 Media"},
+  {d:"6 de septiembre de 2024", t:"Vuelve a las listas después de 18 años", x:"Infinite Icon debutó en el puesto 38 del Billboard 200, su primer regreso a los rankings de álbumes desde su debut de 2006.", s:"Billboard"},
+];
+
+/* ============================ RENDER ============================ */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const GRADS = ["linear-gradient(140deg,#f0c8d9,#c7799f)","linear-gradient(140deg,#d9c0e8,#8d6aa8)",
+  "linear-gradient(140deg,#f6d9c4,#c48a6a)","linear-gradient(140deg,#c4dde8,#6a95a8)",
+  "linear-gradient(140deg,#e8c4d4,#a86a84)","linear-gradient(140deg,#dfe8c4,#8fa86a)"];
+const grad = s => GRADS[[...s].reduce((a,c)=>a+c.charCodeAt(0),0)%GRADS.length];
+
+/* música */
+$('#albums').innerHTML = ALBUMES.map(a=>`
+  <div class="album">
+    <div class="art" style="background:${a.g}"><span>${a.t}</span></div>
+    <h3>${a.t}</h3><div class="meta">${a.y} · ${a.label}</div><div class="note">${a.note}</div>
+  </div>`).join('');
+
+$('#singlesList').innerHTML = SINGLES.map(s=>`
+  <div class="single"><div class="yr">${s.y}</div>
+    <div class="ttl">${s.t}${s.f?` <em>— ${s.f}</em>`:''}</div>
+    <div class="src">${s.s}</div></div>`).join('');
+
+/* filmografía */
+const KINDS = ["Todo",...new Set(FILMS.map(f=>f.k))];
+let kind = "Todo";
+function drawFilms(){
+  $('#filmFilters').innerHTML = KINDS.map(k=>`<button class="pill ${k===kind?'on':''}" data-k="${k}">${k}</button>`).join('');
+  $('#films').innerHTML = FILMS.filter(f=>kind==="Todo"||f.k===kind).map(f=>`
+    <div class="film"><div class="yr">${f.y}</div><h4>${f.t}</h4>
+      <div class="role">${f.r}</div><div class="kind">${f.k}</div></div>`).join('');
+  $$('#filmFilters .pill').forEach(b=>b.onclick=()=>{kind=b.dataset.k;drawFilms()});
+}
+drawFilms();
+
+/* noticias */
+$('#news').innerHTML = NEWS.map(n=>`
+  <article class="art"><div class="date">${n.d}</div><h4>${n.t}</h4><p>${n.x}</p>
+    <span class="src">${n.s}</span></article>`).join('');
+
+/* galería */
+const CATS = [...new Set(GALERIA.map(g=>g.cat))];
+let cat = CATS[0], year = null;
+
+$('#dropGal').innerHTML = CATS.map(c=>`<a href="#galeria" data-cat="${c}">${c}</a>`).join('');
+
+function yearsOf(c){return [...new Set(GALERIA.filter(g=>g.cat===c).map(g=>g.year))].sort((a,b)=>b-a)}
+
+function drawGal(){
+  $('#catFilters').innerHTML = CATS.map(c=>`<button class="pill ${c===cat?'on':''}" data-c="${c}">${c}</button>`).join('');
+  const ys = yearsOf(cat);
+  if(!ys.includes(year)) year = ys[0];
+  $('#yearRail').innerHTML = ys.map(y=>`<button class="yrbtn ${y===year?'on':''}" data-y="${y}">${y}</button>`).join('');
+  const evs = GALERIA.filter(g=>g.cat===cat && g.year===year);
+  $('#eventGrid').innerHTML = evs.length ? evs.map((e,i)=>{
+    const idx = GALERIA.indexOf(e);
+    const cover = e.fotos.length
+      ? `<img src="${e.fotos[0]}" alt="${e.title}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:'${e.title.replace(/'/g,"")}'}))">`
+      : `<div class="ph">${e.title}</div>`;
+    return `<div class="ev" data-i="${idx}">
+      <div class="ev-cover" style="background:${grad(e.title)}">${cover}
+        <span class="count">${e.fotos.length||0} fotos</span></div>
+      <h4>${e.title}</h4><div class="date">${e.date}</div></div>`;
+  }).join('') : `<div class="empty" style="grid-column:1/-1">Todavía no hay álbumes en ${year}.</div>`;
+
+  $$('#catFilters .pill').forEach(b=>b.onclick=()=>{cat=b.dataset.c;year=null;drawGal()});
+  $$('#yearRail .yrbtn').forEach(b=>b.onclick=()=>{year=+b.dataset.y;drawGal()});
+  $$('.ev').forEach(b=>b.onclick=()=>openAlbum(+b.dataset.i));
+}
+drawGal();
+
+$$('#dropGal a').forEach(a=>a.onclick=()=>{cat=a.dataset.cat;year=null;closeAlbum();drawGal()});
+
+/* vista de álbum */
+let album=null;
+function openAlbum(i){
+  album = GALERIA[i];
+  $('#avTitle').textContent = album.title;
+  $('#avMeta').textContent = `${album.cat} · ${album.date} · ${album.fotos.length} fotos`;
+  $('#avThumbs').innerHTML = album.fotos.length
+    ? album.fotos.map((f,n)=>`<div class="thumb" data-n="${n}" style="background:${grad(album.title+n)}">
+        <img src="${f}" alt="" loading="lazy" onerror="this.style.display='none'"></div>`).join('')
+    : Array.from({length:8},(_,n)=>`<div class="thumb" data-n="${n}" style="background:${grad(album.title+n)}">
+        <div class="ph">${n+1}</div></div>`).join('');
+  $$('#avThumbs .thumb').forEach(t=>t.onclick=()=>openLb(+t.dataset.n));
+  $('#galBrowse').style.display='none';
+  $('#albumView').classList.add('on');
+  $('#galeria').scrollIntoView({behavior:'smooth'});
+}
+function closeAlbum(){$('#galBrowse').style.display='';$('#albumView').classList.remove('on')}
+$('#backBtn').onclick = closeAlbum;
+
+/* lightbox */
+let lbN=0;
+function openLb(n){
+  lbN=n; renderLb(); $('#lb').classList.add('on'); document.body.style.overflow='hidden';
+}
+function renderLb(){
+  const total = album.fotos.length||8;
+  lbN=(lbN+total)%total;
+  $('#lbStage').innerHTML = album.fotos.length
+    ? `<img src="${album.fotos[lbN]}" alt="${album.title}">`
+    : `<div class="phbig">Sin foto cargada<br><small style="font-size:12px;opacity:.7">${album.title}</small></div>`;
+  $('#lbTitle').textContent = album.title;
+  $('#lbCount').textContent = `${album.date} · ${lbN+1} de ${total}`;
+}
+$('#lbClose').onclick = ()=>{$('#lb').classList.remove('on');document.body.style.overflow=''};
+$('#lbPrev').onclick = ()=>{lbN--;renderLb()};
+$('#lbNext').onclick = ()=>{lbN++;renderLb()};
+$('#lb').onclick = e=>{if(e.target.id==='lb')$('#lbClose').click()};
+
+/* buscador */
+const INDEX = [
+  ...GALERIA.map((g,i)=>({t:g.title,k:`Galería · ${g.cat} ${g.year}`,go:()=>{closeAlbum();openAlbum(i)}})),
+  ...FILMS.map(f=>({t:f.t,k:`${f.k} · ${f.y}`,go:()=>$('#filmografia').scrollIntoView({behavior:'smooth'})})),
+  ...ALBUMES.map(a=>({t:a.t,k:`Álbum · ${a.y}`,go:()=>$('#musica').scrollIntoView({behavior:'smooth'})})),
+  ...SINGLES.map(s=>({t:s.t,k:`Single · ${s.y}`,go:()=>$('#singles').scrollIntoView({behavior:'smooth'})})),
+  ...NEWS.map(n=>({t:n.t,k:`Noticia · ${n.d}`,go:()=>$('#noticias').scrollIntoView({behavior:'smooth'})})),
+];
+function closeSearch(){$('#searchOv').classList.remove('on');document.body.style.overflow='';$('#searchInput').value='';$('#results').innerHTML=''}
+$('#openSearch').onclick = ()=>{$('#searchOv').classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>$('#searchInput').focus(),60)};
+$('#searchInput').oninput = e=>{
+  const q = e.target.value.trim().toLowerCase();
+  if(q.length<2){$('#results').innerHTML='';return}
+  const hits = INDEX.filter(x=>x.t.toLowerCase().includes(q)||x.k.toLowerCase().includes(q)).slice(0,14);
+  $('#results').innerHTML = hits.length
+    ? hits.map((h,i)=>`<button class="res" data-i="${i}"><span>${h.k}</span><b>${h.t}</b></button>`).join('')
+    : `<div class="empty">Sin resultados.</div>`;
+  $$('.res').forEach(b=>b.onclick=()=>{closeSearch();hits[+b.dataset.i].go()});
+};
+
+/* teclado */
+addEventListener('keydown',e=>{
+  if($('#lb').classList.contains('on')){
+    if(e.key==='Escape')$('#lbClose').click();
+    if(e.key==='ArrowLeft'){lbN--;renderLb()}
+    if(e.key==='ArrowRight'){lbN++;renderLb()}
+  } else if($('#searchOv').classList.contains('on') && e.key==='Escape') closeSearch();
+});
+
+/* nav scroll + menú móvil */
+const nav=$('#nav');
+addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>innerHeight-90),{passive:true});
+$('#mobile').innerHTML = `
+  <a href="#musica">Música</a><a href="#filmografia">Filmografía</a>
+  <a href="#galeria">Galería</a>
+  ${CATS.map(c=>`<a class="sub" href="#galeria" data-cat="${c}">${c}</a>`).join('')}
+  <a href="#noticias">Noticias</a>`;
+$('#burger').onclick = ()=>$('#mobile').classList.toggle('on');
+$$('#mobile a').forEach(a=>a.onclick=()=>{
+  if(a.dataset.cat){cat=a.dataset.cat;year=null;closeAlbum();drawGal()}
+  $('#mobile').classList.remove('on');
+});
+</script>
+</body>
+</html>
