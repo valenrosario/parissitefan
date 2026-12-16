@@ -158,3 +158,7 @@ main{padding:34px clamp(20px,4vw,44px) 70px;max-width:1180px}
 .grid2 > .f{margin-bottom:0}
 .grid2 > .f:not([data-half]){grid-column:1/-1}
 .grid2{margin-bottom:22px}
+
+/* El atributo hidden tiene que ganarle a cualquier regla de display,
+   porque es lo que usa el JS para alternar entre login y panel. */
+[hidden]{display:none !important}

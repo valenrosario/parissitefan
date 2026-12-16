@@ -248,3 +248,5 @@ footer small{display:block;font-size:11px;opacity:.45;line-height:2;letter-spaci
   .lb-prev{left:8px}.lb-next{right:8px}
   .lb-btn{width:44px;height:44px}
 }
+
+[hidden]{display:none !important}
